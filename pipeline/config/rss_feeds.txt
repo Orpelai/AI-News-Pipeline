@@ -1,0 +1,29 @@
+# RSS Feeds — AI News Pipeline
+# שורות שמתחילות ב-# הן הערות — מתעלמים מהן
+# הוסף/הסר פידים לפי הצורך
+
+# ── AI & Technology ──────────────────────────────────────────────────────────
+https://www.technologyreview.com/feed/
+https://www.wired.com/feed/tag/artificial-intelligence/latest/rss
+https://spectrum.ieee.org/feeds/feed.rss
+https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml
+
+# ── Science & Medicine ───────────────────────────────────────────────────────
+https://www.newscientist.com/feed/home/
+https://www.nature.com/nature.rss
+https://www.futurity.org/feed/
+https://www.sciencedaily.com/rss/top.xml
+
+# ── General (Top Tier) ───────────────────────────────────────────────────────
+https://feeds.bbci.co.uk/news/technology/rss.xml
+https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+https://www.theguardian.com/technology/artificialintelligenceai/rss
+https://www.theguardian.com/science/rss
+https://rss.nytimes.com/services/xml/rss/nz/Technology.xml
+
+# ── Robotics & Emerging Tech ─────────────────────────────────────────────────
+https://spectrum.ieee.org/rss/robotics-automation
+https://techcrunch.com/feed/
+
+# ── Deep Learning / Research ─────────────────────────────────────────────────
+https://www.deeplearning.ai/the-batch/rss/

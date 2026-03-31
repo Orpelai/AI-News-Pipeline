@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+*.egg-info/
+
+# Pipeline state
+pipeline/config/last_run.json
+
+# Output files (drafts & Word docs — לא לשמור ב-git)
+the-system-v8/T-tools/output/
+the-system-v8/O-output/*.docx
+
+# Inbox (ישן)
+pipeline/inbox/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

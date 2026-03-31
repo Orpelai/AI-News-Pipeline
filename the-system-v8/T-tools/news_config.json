@@ -1,0 +1,21 @@
+{
+  "max_articles": 5,
+  "rss_sources": [
+    {"name": "MIT Technology Review",      "url": "https://www.technologyreview.com/feed/"},
+    {"name": "New Scientist",              "url": "https://www.newscientist.com/feed/home/"},
+    {"name": "The Batch (DeepLearning.AI)","url": "https://www.deeplearning.ai/feed/"},
+    {"name": "Nature",                     "url": "https://www.nature.com/nature.rss"},
+    {"name": "Science (AAAS)",             "url": "https://www.science.org/rss/news_current.xml"},
+    {"name": "Futurity",                   "url": "https://www.futurity.org/feed/"},
+    {"name": "BBC Technology",             "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"},
+    {"name": "BBC Science",                "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"},
+    {"name": "The Guardian Technology",    "url": "https://www.theguardian.com/technology/rss"},
+    {"name": "The Guardian Science",       "url": "https://www.theguardian.com/science/rss"},
+    {"name": "NYT Technology",             "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"},
+    {"name": "NYT Science",                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml"},
+    {"name": "VentureBeat AI",             "url": "https://venturebeat.com/category/ai/feed/"},
+    {"name": "Wired",                      "url": "https://www.wired.com/feed/rss"},
+    {"name": "Ars Technica",               "url": "https://feeds.arstechnica.com/arstechnica/index"},
+    {"name": "IEEE Spectrum",              "url": "https://spectrum.ieee.org/rss"}
+  ]
+}

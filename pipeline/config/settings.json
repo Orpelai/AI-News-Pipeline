@@ -1,0 +1,11 @@
+{
+  "hours_back": 24,
+  "articles_per_run": 5,
+  "model": "claude-opus-4-6",
+  "draft_deadline_day": 27,
+  "_notes": {
+    "hours_back": "כמה שעות אחורה לחפש. 24 = יומי, 168 = שבועי",
+    "articles_per_run": "כמה כתבות לבחור בכל ריצה. 5 ביומי, 10-15 באוטומטי",
+    "draft_deadline_day": "כל חודש עד יום זה (27) ניתן להוסיף כתבות לטיוטה"
+  }
+}
