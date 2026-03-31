@@ -5,15 +5,24 @@ __pycache__/
 .env
 *.egg-info/
 
-# Pipeline state
+# Pipeline state — runtime files (לא לשמור ב-git)
 pipeline/config/last_run.json
 
-# Output files (drafts & Word docs — לא לשמור ב-git)
+# Output files (drafts & Word docs)
 the-system-v8/T-tools/output/
 the-system-v8/O-output/*.docx
 
 # Inbox (ישן)
 pipeline/inbox/
+
+# Claude Code internal
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+
+# Runtime data
+the-system-v8/T-tools/seen_urls.json
+the-system-v8/T-tools/last_run_snapshot.json
+the-system-v8/T-tools/learning_log.json
 
 # OS
 .DS_Store
