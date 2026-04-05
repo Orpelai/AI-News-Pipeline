@@ -1,0 +1,70 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - button "Google apps" [ref=e1159] [cursor=pointer]:
+      - img [ref=e10]
+    - 'button "Google Account: Or Pelach (orpelach@gmail.com)" [ref=e1160] [cursor=pointer]':
+      - img [ref=e17]
+      - img [ref=e23]
+  - generic [ref=e973]:
+    - generic [ref=e975]:
+      - generic [ref=e977]:
+        - link "NotebookLM Homepage" [ref=e1161] [cursor=pointer]:
+          - /url: /
+          - img "NotebookLM Logo" [ref=e1162]
+        - textbox [ref=e986]: "קדמת הטכנולוגיה: פריצות דרך, בינה מלאכותית ורובוטיקה"
+        - generic [ref=e987]:
+          - generic "Settings" [ref=e1163]:
+            - button "Settings" [ref=e1164]:
+              - img [ref=e993]: settings
+          - generic [ref=e998]: PRO
+      - generic [ref=e999]:
+        - button "Create notebook" [ref=e1165]:
+          - img [ref=e1001]: add
+          - generic [ref=e1002]: Create notebook
+        - generic [ref=e1005]:
+          - button [ref=e1008]:
+            - img [ref=e1009]: trending_up
+          - generic "Share notebook" [ref=e1166]:
+            - button "Share notebook" [ref=e1167]:
+              - img [ref=e1017]: share
+    - generic [ref=e1020]:
+      - tablist [ref=e1023]:
+        - generic [ref=e1024]:
+          - tab "Sources" [ref=e1168] [cursor=pointer]:
+            - generic [ref=e1027]: Sources
+          - tab "Chat" [ref=e1169] [cursor=pointer]:
+            - generic [ref=e1030]: Chat
+          - tab "Studio" [active] [selected] [ref=e1170] [cursor=pointer]:
+            - generic [ref=e1033]: Studio
+      - generic [ref=e1034]:
+        - tabpanel [ref=e1035]
+        - tabpanel [ref=e1215]
+        - tabpanel "Studio" [ref=e1216]:
+          - generic [ref=e1220]:
+            - generic [ref=e1221]:
+              - button "Audio Overview" [ref=e1223] [cursor=pointer]:
+                - generic [ref=e1224]
+              - button "Slide Deck" [ref=e1235] [cursor=pointer]:
+                - generic [ref=e1236]
+              - button "Video Overview" [ref=e1247] [cursor=pointer]:
+                - generic [ref=e1248]
+              - button "Mind Map" [ref=e1256] [cursor=pointer]:
+                - generic [ref=e1258]
+              - button "Reports" [ref=e1263] [cursor=pointer]:
+                - generic [ref=e1264]
+              - button "Flashcards" [ref=e1272] [cursor=pointer]:
+                - generic [ref=e1273]
+              - button "Quiz" [ref=e1284] [cursor=pointer]:
+                - generic [ref=e1285]
+              - button "Infographic" [ref=e1296] [cursor=pointer]:
+                - generic [ref=e1297]
+              - button "Data Table" [ref=e1308] [cursor=pointer]:
+                - generic [ref=e1309]
+            - generic [ref=e1320]:
+              - generic [ref=e1322]:
+                - img [ref=e1323]: edit_fix_auto
+                - generic [ref=e1324]: Studio output will be saved here.
+                - generic [ref=e1325]: After adding sources, click to add Audio Overview, Study Guide, Mind Map, and more!
+              - button "Add note" [ref=e1326]:
+                - img [ref=e1327]: sticky_note_2
+                - generic [ref=e1328]: Add note

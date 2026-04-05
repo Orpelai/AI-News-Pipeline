@@ -1,0 +1,241 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - button [ref=e334] [cursor=pointer]:
+      - img [ref=e10]
+    - button [ref=e335] [cursor=pointer]:
+      - img [ref=e17]
+      - img [ref=e23]
+  - generic [ref=e26]:
+    - generic [ref=e28]:
+      - generic [ref=e30]:
+        - link [ref=e336] [cursor=pointer]:
+          - /url: /
+          - img [ref=e337]
+        - textbox [ref=e39]: "קדמת הטכנולוגיה: פריצות דרך, בינה מלאכותית ורובוטיקה"
+        - generic [ref=e40]:
+          - button [ref=e339]:
+            - img [ref=e46]: settings
+          - generic [ref=e51]: PRO
+      - generic [ref=e52]:
+        - button [ref=e340]:
+          - img [ref=e54]: add
+          - generic [ref=e55]: Create notebook
+        - generic [ref=e58]:
+          - button [ref=e61]:
+            - img [ref=e62]: trending_up
+          - button [ref=e342]:
+            - img [ref=e70]: share
+    - generic [ref=e73]:
+      - tablist [ref=e76]:
+        - generic [ref=e77]:
+          - tab [ref=e343] [cursor=pointer]:
+            - generic [ref=e80]: Sources
+          - tab [ref=e344] [cursor=pointer]:
+            - generic [ref=e83]: Chat
+          - tab [selected] [ref=e345] [cursor=pointer]:
+            - generic [ref=e86]: Studio
+      - generic [ref=e87]:
+        - tabpanel [ref=e88]
+        - tabpanel [ref=e206]
+        - tabpanel [ref=e346]:
+          - generic [ref=e211]:
+            - generic [ref=e212]:
+              - button [ref=e347] [cursor=pointer]:
+                - generic [ref=e215]:
+                  - generic [ref=e216]:
+                    - img [ref=e218]: audio_magic_eraser
+                    - generic [ref=e219]: Audio Overview
+                  - button [ref=e348]:
+                    - img [ref=e222]: chevron_forward
+              - button [ref=e349] [cursor=pointer]:
+                - generic [ref=e227]:
+                  - generic [ref=e228]:
+                    - img [ref=e230]: tablet
+                    - generic [ref=e231]: Slide Deck
+                  - button [ref=e350]:
+                    - img [ref=e234]: chevron_forward
+              - button [ref=e351] [cursor=pointer]:
+                - generic [ref=e239]:
+                  - generic [ref=e240]:
+                    - img [ref=e242]: subscriptions
+                    - generic [ref=e243]: Video Overview
+                  - img [ref=e245]: chevron_forward
+              - button [ref=e352] [cursor=pointer]:
+                - generic [ref=e249]:
+                  - img [ref=e251]: flowchart
+                  - generic [ref=e252]: Mind Map
+              - button [ref=e353] [cursor=pointer]:
+                - generic [ref=e255]:
+                  - generic [ref=e256]:
+                    - img [ref=e258]: auto_tab_group
+                    - generic [ref=e259]: Reports
+                  - img [ref=e261]: chevron_forward
+              - button [ref=e354] [cursor=pointer]:
+                - generic [ref=e264]:
+                  - generic [ref=e265]:
+                    - img [ref=e267]: cards_star
+                    - generic [ref=e268]: Flashcards
+                  - button [ref=e355]:
+                    - img [ref=e271]: chevron_forward
+              - button [ref=e356] [cursor=pointer]:
+                - generic [ref=e276]:
+                  - generic [ref=e277]:
+                    - img [ref=e279]: quiz
+                    - generic [ref=e280]: Quiz
+                  - button [ref=e357]:
+                    - img [ref=e283]: chevron_forward
+              - button [ref=e358] [cursor=pointer]:
+                - generic [ref=e288]:
+                  - generic [ref=e289]:
+                    - img [ref=e291]: stacked_bar_chart
+                    - generic [ref=e292]: Infographic
+                  - button [ref=e359]:
+                    - img [ref=e295]: chevron_forward
+              - button [ref=e360] [cursor=pointer]:
+                - generic [ref=e300]:
+                  - generic [ref=e301]:
+                    - img [ref=e303]: table_view
+                    - generic [ref=e304]: Data Table
+                  - button [ref=e361]:
+                    - img [ref=e307]: chevron_forward
+            - generic [ref=e311]:
+              - generic [ref=e315] [cursor=pointer]:
+                - button [ref=e362]
+                - generic:
+                  - img: subscriptions
+                  - generic:
+                    - generic
+                    - generic: Cinematic · 1 source · 1h ago
+                - generic [ref=e319]:
+                  - button [ref=e363]:
+                    - img [ref=e322]: play_arrow
+                  - button [ref=e364]:
+                    - img [ref=e326]: more_vert
+              - button [ref=e365]:
+                - img [ref=e330]: sticky_note_2
+                - generic [ref=e331]: Add note
+  - dialog "Customize Video Overview Close dialog" [ref=e369]:
+    - generic [ref=e373]:
+      - generic [ref=e374]:
+        - img [ref=e375]: subscriptions
+        - heading "Customize Video Overview" [level=2] [ref=e376]
+        - button "Close dialog" [ref=e377] [cursor=pointer]:
+          - img [ref=e378]: close
+      - generic [ref=e381]:
+        - generic [ref=e384]:
+          - generic [ref=e385]: Format
+          - radiogroup "Format" [ref=e386]:
+            - generic [ref=e388] [cursor=pointer]:
+              - radio "Cinematic New! A rich, immersive experience that can unpack the complex ideas of your sources through engaging visuals and storytelling" [ref=e391]
+              - generic [ref=e396]:
+                - generic [ref=e397]:
+                  - generic [ref=e398]:
+                    - generic [ref=e399]: Cinematic
+                    - generic [ref=e400]: New!
+                  - img [ref=e401]: checkmark
+                - paragraph [ref=e402]: A rich, immersive experience that can unpack the complex ideas of your sources through engaging visuals and storytelling
+            - generic [ref=e404] [cursor=pointer]:
+              - radio "Explainer A structured, comprehensive overview that connects the dots within your sources" [checked] [active] [ref=e407]
+              - generic [ref=e411]:
+                - generic [ref=e412]:
+                  - generic [ref=e414]: Explainer
+                  - img [ref=e415]: checkmark
+                - paragraph [ref=e416]: A structured, comprehensive overview that connects the dots within your sources
+            - generic [ref=e418] [cursor=pointer]:
+              - radio "Brief A bite-sized overview to help you quickly grasp core ideas from your sources" [ref=e421]
+              - generic [ref=e425]:
+                - generic [ref=e426]:
+                  - generic [ref=e428]: Brief
+                  - img [ref=e429]: checkmark
+                - paragraph [ref=e430]: A bite-sized overview to help you quickly grasp core ideas from your sources
+        - generic [ref=e464]:
+          - generic [ref=e465]: Choose language
+          - combobox "Choose language" [ref=e470] [cursor=pointer]:
+            - generic [ref=e471]:
+              - generic [ref=e473]: עברית
+              - img [ref=e476]
+        - generic [ref=e480]:
+          - generic [ref=e481]: Choose visual style
+          - generic [ref=e482]:
+            - radiogroup "Choose visual style" [ref=e483]:
+              - generic [ref=e485] [cursor=pointer]:
+                - radio "Carousel item Auto-select" [checked] [ref=e488]
+                - generic [ref=e493]:
+                  - img [ref=e494]: check
+                  - img "Carousel item" [ref=e495]
+                  - generic [ref=e496]: Auto-select
+              - generic [ref=e498] [cursor=pointer]:
+                - radio "Carousel item Custom" [ref=e501]
+                - generic [ref=e505]:
+                  - img [ref=e506]: check
+                  - img "Carousel item" [ref=e507]
+                  - generic [ref=e508]: Custom
+              - generic [ref=e510] [cursor=pointer]:
+                - radio "Carousel item Classic" [ref=e513]
+                - generic [ref=e517]:
+                  - img [ref=e518]: check
+                  - img "Carousel item" [ref=e519]
+                  - generic [ref=e520]: Classic
+              - generic [ref=e522] [cursor=pointer]:
+                - radio "Carousel item Whiteboard" [ref=e525]
+                - generic [ref=e529]:
+                  - img [ref=e530]: check
+                  - img "Carousel item" [ref=e531]
+                  - generic [ref=e532]: Whiteboard
+              - generic [ref=e534] [cursor=pointer]:
+                - radio "Carousel item Kawaii" [ref=e537]
+                - generic [ref=e541]:
+                  - img [ref=e542]: check
+                  - img "Carousel item" [ref=e543]
+                  - generic [ref=e544]: Kawaii
+              - generic [ref=e546] [cursor=pointer]:
+                - radio "Carousel item Anime" [ref=e549]
+                - generic [ref=e553]:
+                  - img [ref=e554]: check
+                  - img "Carousel item" [ref=e555]
+                  - generic [ref=e556]: Anime
+              - generic [ref=e558] [cursor=pointer]:
+                - radio "Carousel item Watercolor" [ref=e561]
+                - generic [ref=e565]:
+                  - img [ref=e566]: check
+                  - img "Carousel item" [ref=e567]
+                  - generic [ref=e568]: Watercolor
+              - generic [ref=e570] [cursor=pointer]:
+                - radio "Carousel item Retro print" [ref=e573]
+                - generic [ref=e577]:
+                  - img [ref=e578]: check
+                  - img "Carousel item" [ref=e579]
+                  - generic [ref=e580]: Retro print
+              - generic [ref=e582] [cursor=pointer]:
+                - radio "Carousel item Heritage" [ref=e585]
+                - generic [ref=e589]:
+                  - img [ref=e590]: check
+                  - img "Carousel item" [ref=e591]
+                  - generic [ref=e592]: Heritage
+              - generic [ref=e594] [cursor=pointer]:
+                - radio "Carousel item Paper-craft" [ref=e597]
+                - generic [ref=e601]:
+                  - img [ref=e602]: check
+                  - img "Carousel item" [ref=e603]
+                  - generic [ref=e604]: Paper-craft
+            - button "Scroll right" [ref=e605] [cursor=pointer]:
+              - img [ref=e606]: chevron_right
+        - generic [ref=e433]:
+          - generic [ref=e434]: What should the AI hosts focus on?
+          - generic [ref=e436]:
+            - generic [ref=e442]:
+              - textbox "What should the AI hosts focus on?" [ref=e609]
+              - generic:
+                - generic: Explain recent AI developments as a professional summary for busy tech industry executives.
+            - grid "Prompt suggestions" [ref=e610]:
+              - 'row "Append the following suggestion: Highlight the mental health risks of AI chatbots. - Offer practical tips for safe user interaction." [ref=e611] [cursor=pointer]':
+                - 'gridcell "Append the following suggestion: Highlight the mental health risks of AI chatbots. - Offer practical tips for safe user interaction." [ref=e612]':
+                  - generic [ref=e613]: + Tech Safety Focus
+              - 'row "Append the following suggestion: Explain recent AI developments as a professional summary for busy tech industry executives." [ref=e614] [cursor=pointer]':
+                - 'gridcell "Append the following suggestion: Explain recent AI developments as a professional summary for busy tech industry executives." [ref=e615]':
+                  - generic [ref=e616]: + Innovation Review
+              - 'row "Append the following suggestion: Tell the story of how AI helps solve real-world medical and biological challenges." [ref=e617] [cursor=pointer]':
+                - 'gridcell "Append the following suggestion: Tell the story of how AI helps solve real-world medical and biological challenges." [ref=e618]':
+                  - generic [ref=e619]: + Scientific Discovery
+      - button "Generate" [ref=e456]:
+        - generic [ref=e457]: Generate

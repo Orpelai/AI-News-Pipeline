@@ -1,0 +1,120 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - button "Google apps" [ref=e1455] [cursor=pointer]:
+      - img [ref=e10]
+    - 'button "Google Account: Or Pelach (orpelach@gmail.com)" [ref=e1456] [cursor=pointer]':
+      - img [ref=e17]
+      - img [ref=e23]
+  - generic [ref=e973]:
+    - generic [ref=e975]:
+      - generic [ref=e977]:
+        - link "NotebookLM Homepage" [ref=e1457] [cursor=pointer]:
+          - /url: /
+          - img "NotebookLM Logo" [ref=e1458]
+        - textbox [ref=e986]: "קדמת הטכנולוגיה: פריצות דרך, בינה מלאכותית ורובוטיקה"
+        - generic [ref=e987]:
+          - generic "Settings" [ref=e1459]:
+            - button "Settings" [ref=e1460]:
+              - img [ref=e993]: settings
+          - generic [ref=e998]: PRO
+      - generic [ref=e999]:
+        - button "Create notebook" [ref=e1461]:
+          - img [ref=e1001]: add
+          - generic [ref=e1002]: Create notebook
+        - generic [ref=e1005]:
+          - button [ref=e1008]:
+            - img [ref=e1009]: trending_up
+          - generic "Share notebook" [ref=e1462]:
+            - button "Share notebook" [ref=e1463]:
+              - img [ref=e1017]: share
+    - generic [ref=e1020]:
+      - tablist [ref=e1023]:
+        - generic [ref=e1024]:
+          - tab "Sources" [ref=e1464] [cursor=pointer]:
+            - generic [ref=e1027]: Sources
+          - tab "Chat" [ref=e1465] [cursor=pointer]:
+            - generic [ref=e1030]: Chat
+          - tab "Studio" [selected] [ref=e1466] [cursor=pointer]:
+            - generic [ref=e1033]: Studio
+      - generic [ref=e1034]:
+        - tabpanel [ref=e1035]
+        - tabpanel [ref=e1215]
+        - tabpanel "Studio" [ref=e1467]:
+          - generic [ref=e1220]:
+            - generic [ref=e1221]:
+              - button "Audio Overview" [ref=e1468] [cursor=pointer]:
+                - generic [ref=e1224]:
+                  - generic [ref=e1225]:
+                    - img [ref=e1227]: audio_magic_eraser
+                    - generic [ref=e1228]: Audio Overview
+                  - button "Customize Audio Overview" [ref=e1469]:
+                    - img [ref=e1231]: chevron_forward
+              - button "Slide Deck" [ref=e1470] [cursor=pointer]:
+                - generic [ref=e1236]:
+                  - generic [ref=e1237]:
+                    - img [ref=e1239]: tablet
+                    - generic [ref=e1240]: Slide Deck
+                  - button "Customize Slide Deck" [ref=e1471]:
+                    - img [ref=e1243]: chevron_forward
+              - button "Video Overview" [active] [ref=e1472] [cursor=pointer]:
+                - generic [ref=e1248]:
+                  - generic [ref=e1249]:
+                    - img [ref=e1251]: subscriptions
+                    - generic [ref=e1252]: Video Overview
+                  - img [ref=e1473]: chevron_forward
+              - button "Mind Map" [ref=e1474] [cursor=pointer]:
+                - generic [ref=e1258]:
+                  - img [ref=e1260]: flowchart
+                  - generic [ref=e1261]: Mind Map
+              - button "Reports" [ref=e1475] [cursor=pointer]:
+                - generic [ref=e1264]:
+                  - generic [ref=e1265]:
+                    - img [ref=e1267]: auto_tab_group
+                    - generic [ref=e1268]: Reports
+                  - img [ref=e1270]: chevron_forward
+              - button "Flashcards" [ref=e1476] [cursor=pointer]:
+                - generic [ref=e1273]:
+                  - generic [ref=e1274]:
+                    - img [ref=e1276]: cards_star
+                    - generic [ref=e1277]: Flashcards
+                  - button "Customize Flashcards" [ref=e1477]:
+                    - img [ref=e1280]: chevron_forward
+              - button "Quiz" [ref=e1478] [cursor=pointer]:
+                - generic [ref=e1285]:
+                  - generic [ref=e1286]:
+                    - img [ref=e1288]: quiz
+                    - generic [ref=e1289]: Quiz
+                  - button "Customize Quiz" [ref=e1479]:
+                    - img [ref=e1292]: chevron_forward
+              - button "Infographic" [ref=e1480] [cursor=pointer]:
+                - generic [ref=e1297]:
+                  - generic [ref=e1298]:
+                    - img [ref=e1300]: stacked_bar_chart
+                    - generic [ref=e1301]: Infographic
+                  - button "Customize Infographic" [ref=e1481]:
+                    - img [ref=e1304]: chevron_forward
+              - button "Data Table" [ref=e1482] [cursor=pointer]:
+                - generic [ref=e1309]:
+                  - generic [ref=e1310]:
+                    - img [ref=e1312]: table_view
+                    - generic [ref=e1313]: Data Table
+                  - button "Customize Data Table" [ref=e1483]:
+                    - img [ref=e1316]: chevron_forward
+            - generic [ref=e1320]:
+              - generic [ref=e1486] [cursor=pointer]:
+                - 'button "2026: The Physicalization of Intelligence Cinematic · 1 source · 1m ago" [ref=e1488]'
+                - generic:
+                  - img: subscriptions
+                  - generic:
+                    - generic:
+                      - generic: "2026: The Physicalization of Intelligence"
+                    - generic: Cinematic · 1 source · 1m ago
+                - generic [ref=e1491]:
+                  - button "Play" [ref=e1493]:
+                    - img [ref=e1494]: play_arrow
+                  - button "More" [ref=e1497]:
+                    - img [ref=e1498]: more_vert
+              - button "Add note" [ref=e1487]:
+                - img [ref=e1327]: sticky_note_2
+                - generic [ref=e1328]: Add note
+  - generic [ref=e970]: "Video Overview \"2026: The Physicalization of Intelligence\" is ready."
