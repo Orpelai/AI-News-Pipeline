@@ -24,6 +24,15 @@ the-system-v8/T-tools/seen_urls.json
 the-system-v8/T-tools/last_run_snapshot.json
 the-system-v8/T-tools/learning_log.json
 
+# Media files
+*.mp3
+*.mp4
+*.wav
+*.m4a
+
+# Playwright internal
+**/.playwright-mcp/
+
 # OS
 .DS_Store
 Thumbs.db
