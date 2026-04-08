@@ -31,9 +31,9 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── Paths ────────────────────────────────────────────────────────────────────
-BASE_DIR   = Path("C:/Claude_Code_Projects/Brain_Workshop/AI_News")
-OUTPUT_DIR = BASE_DIR / "the-system-v8" / "T-tools" / "output"
-DOCX_DIR   = BASE_DIR / "the-system-v8" / "O-output"
+BASE_DIR   = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
+OUTPUT_DIR = BASE_DIR / "Tools" / "output"
+DOCX_DIR   = BASE_DIR / "Output"
 
 # ─── Colors ───────────────────────────────────────────────────────────────────
 COLOR_HEADING = "C00000"   # אדום כהה

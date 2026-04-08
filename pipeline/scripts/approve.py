@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 # ─── Paths ────────────────────────────────────────────────────────────────────
-BASE_DIR     = Path("C:/Claude_Code_Projects/Brain_Workshop/AI_News")
+BASE_DIR     = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
 PIPELINE_DIR = BASE_DIR / "pipeline"
 INBOX_DIR    = PIPELINE_DIR / "inbox"
 DRAFT_DIR    = PIPELINE_DIR / "draft"

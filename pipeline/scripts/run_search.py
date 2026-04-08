@@ -28,17 +28,17 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── Paths ────────────────────────────────────────────────────────────────────
-BASE_DIR      = Path("C:/Claude_Code_Projects/Brain_Workshop/AI_News")
+BASE_DIR      = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
 PIPELINE_DIR  = BASE_DIR / "pipeline"
 CONFIG_DIR    = PIPELINE_DIR / "config"
-OUTPUT_DIR    = BASE_DIR / "the-system-v8" / "T-tools" / "output"
+OUTPUT_DIR    = BASE_DIR / "Tools" / "output"
 LAST_RUN_FILE = CONFIG_DIR / "last_run.json"
 
 SETTINGS_FILE  = CONFIG_DIR / "settings.json"
 RSS_FEEDS_FILE = CONFIG_DIR / "rss_feeds.txt"
-SEARCH_PROMPT  = BASE_DIR / "the-system-v8/T-tools/02-prompts/content/search_ai_news.txt"
-SAMPLE_FILE    = BASE_DIR / "the-system-v8/B-brain/02-my-samples/01-content/sample-01.md"
-VOICE_DNA_FILE = BASE_DIR / "the-system-v8/C-core/voice-dna.md"
+SEARCH_PROMPT  = BASE_DIR / "Tools/02-prompts/search_ai_news.txt"
+SAMPLE_FILE    = BASE_DIR / "Input/02-my-samples/01-content/sample-01.md"
+VOICE_DNA_FILE = BASE_DIR / "Input/Core/voice-dna.md"
 
 
 # ─── Config ───────────────────────────────────────────────────────────────────

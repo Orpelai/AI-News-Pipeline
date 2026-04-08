@@ -29,7 +29,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── Load .env ─────────────────────────────────────────────────────────────────
-_ENV_FILE = Path("C:/Claude_Code_Projects/Brain_Workshop/AI_News/the-system-v8/T-tools/.env")
+_ENV_FILE = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News/Tools/.env")
 if _ENV_FILE.exists():
     for _line in _ENV_FILE.read_text(encoding="utf-8").splitlines():
         _line = _line.strip()
@@ -38,14 +38,14 @@ if _ENV_FILE.exists():
             os.environ.setdefault(_k.strip(), _v.strip())
 
 # ─── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR      = Path("C:/Claude_Code_Projects/Brain_Workshop/AI_News")
+BASE_DIR      = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
 PIPELINE_DIR  = BASE_DIR / "pipeline"
 CONFIG_DIR    = PIPELINE_DIR / "config"
-OUTPUT_DIR    = BASE_DIR / "the-system-v8" / "T-tools" / "output"
+OUTPUT_DIR    = BASE_DIR / "Tools" / "output"
 LAST_RUN_FILE = CONFIG_DIR / "last_run.json"
 
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
-SAMPLE_FILE   = BASE_DIR / "the-system-v8/B-brain/02-my-samples/01-content/sample-02.md"
+SAMPLE_FILE   = BASE_DIR / "Input/02-my-samples/01-content/sample-02.md"
 
 TELEGRAM_CHANNEL = "DT_Spotlight"
 TELEGRAM_URL     = f"https://t.me/s/{TELEGRAM_CHANNEL}"

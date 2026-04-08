@@ -47,9 +47,9 @@ Pipeline חודשי שמייצר ניוזלטר AI בעברית לקהל לא-ט
 |------|--------|
 | `pipeline/scripts/run_search.py` | סקריפט RSS |
 | `pipeline/scripts/telegram_search.py` | סקריפט טלגרם |
-| `the-system-v8/B-brain/02-my-samples/01-content/sample-01.md` | דוגמאות סגנון RSS |
-| `the-system-v8/B-brain/02-my-samples/01-content/sample-02.md` | דוגמאות סגנון טלגרם |
-| `the-system-v8/C-core/voice-dna.md` | כללי סגנון כתיבה |
-| `the-system-v8/T-tools/output/draft_mm-yyyy.md` | טיוטת RSS (מצטבר) |
-| `the-system-v8/T-tools/output/Telegram_AI_News_mm-yyyy.md` | טיוטת טלגרם (מצטבר) |
+| `Input/02-my-samples/01-content/sample-01.md` | דוגמאות סגנון RSS |
+| `Input/02-my-samples/01-content/sample-02.md` | דוגמאות סגנון טלגרם |
+| `Input/Core/voice-dna.md` | כללי סגנון כתיבה |
+| `Tools/output/draft_mm-yyyy.md` | טיוטת RSS (מצטבר) |
+| `Tools/output/Telegram_AI_News_mm-yyyy.md` | טיוטת טלגרם (מצטבר) |
 | `pipeline/config/last_run.json` | timestamp אחרון (rss_last_run + telegram_last_run) |
