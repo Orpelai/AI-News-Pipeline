@@ -163,12 +163,12 @@ def build_claude_prompt(articles: list, count: int,
 2. כתוב אותן בעברית טבעית — כאילו נכתבו ישירות בעברית, לא תרגום
 3. אם אין {count} כתבות מעניינות מספיק — החזר פחות (אל תמלא בחומר שגרתי)
 
-## פורמט פלט — חזור בדיוק על המבנה הבא לכל כתבה:
+## פורמט פלט — חזור בדיוק על המבנה הבא לכל כתבה (בדיוק כמו בדוגמאות בsample):
 
 ---
 ## [ ] [כותרת בעברית — קצרה, מושכת, כמו בניוזלטר]
-**קישור:** [URL מלא מהרשימה]
-**תיאור:** [5-6 משפטים בעברית. התחל עם עובדה מפתיעה או רגע ספציפי. הסבר מה קרה, למה זה מדהים, ומה המשמעות. סגנון שיחתי ולא תאגידי.]
+[URL מלא מהרשימה]
+[5-6 משפטים בעברית. התחל עם עובדה מפתיעה או רגע ספציפי. הסבר מה קרה, למה זה מדהים, ומה המשמעות. סגנון שיחתי ולא תאגידי.]
 
 ---
 
@@ -178,13 +178,19 @@ def build_claude_prompt(articles: list, count: int,
 
 def call_claude_cli(prompt: str) -> str:
     """קורא ל-claude CLI דרך stdin — משתמש באימות הקיים של Claude Code."""
+    import os
     result = subprocess.run(
-        ["claude", "--print"],
+        [
+            "claude", "--print", "--disable-slash-commands",
+            "--system-prompt",
+            "You are a text processor. Follow the user's instructions exactly. Output ONLY the formatted result. No meta-commentary, no explanations, no notes, no preamble, no postamble.",
+        ],
         input=prompt,
         capture_output=True,
         text=True,
         encoding="utf-8",
-        timeout=180,
+        timeout=600,
+        cwd=str(Path.home()),
     )
     if result.returncode != 0:
         print(f"⚠  Claude CLI שגיאה: {result.stderr[:200]}", file=sys.stderr)
