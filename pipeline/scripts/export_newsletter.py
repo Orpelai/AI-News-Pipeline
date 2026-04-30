@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-AI News Pipeline — export_newsletter.py
-========================================
-מאחד את שני קבצי הטיוטה החודשיים לקובץ Word מעוצב:
-  1. T-tools/output/draft_mm-yyyy.md        ← חדשות מ-RSS
-  2. T-tools/output/Telegram_AI_News_mm-yyyy.md  ← חדשות מטלגרם
-  ↓
-  O-output/Newsletter_mm-yyyy.docx
+AI News Pipeline — export_newsletter.py (v3)
+=============================================
+מאחד את שני קבצי הטיוטה החודשיים לשני קבצי Word:
+  1. Newsletter_mm-yyyy.docx       ← עברית (RTL)
+  2. Newsletter_mm-yyyy_EN.docx    ← אנגלית (LTR), תורגם ע"י Claude
 
-עיצוב:
-  גופן: Tahoma 12
-  כותרות: מודגש, #C00000
-  טקסט: #3D3081
-  יישור: RTL
+שינויים ב-v3:
+  - ייצוא כפול: עברית + אנגלית
+  - אין כותרות-על "חדשות AI" / "חדשות AI — טלגרם"
+  - קישורי RSS: hyperlink על מילה רלוונטית במשפט הראשון
+  - קישורי טלגרם: hyperlink על שם הכלי/מוצר
+  - כותרת חברה מופיעה פעם אחת עם כל הפריטים תחתיה
+  - ניקוי כפילויות
 
 שימוש:
   python export_newsletter.py              # החודש הנוכחי
@@ -21,6 +21,7 @@ AI News Pipeline — export_newsletter.py
 
 import argparse
 import re
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -35,144 +36,341 @@ BASE_DIR   = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
 OUTPUT_DIR = BASE_DIR / "Tools" / "output"
 DOCX_DIR   = BASE_DIR / "Output"
 
-# ─── Colors ───────────────────────────────────────────────────────────────────
-COLOR_HEADING = "C00000"   # אדום כהה
-COLOR_TEXT    = "3D3081"   # סגול כהה
+# ─── Style ────────────────────────────────────────────────────────────────────
+COLOR_HEADING = "C00000"
+COLOR_TEXT    = "3D3081"
+COLOR_LINK    = "1155CC"
 FONT_NAME     = "Tahoma"
 FONT_SIZE     = 12
 
+COMPANY_ORDER    = ["OpenAI", "Google", "Anthropic", "Microsoft"]
+COMPANY_LABELS_HE = {
+    "OpenAI":    "חידושים של Open AI",
+    "Google":    "חידושים של Google",
+    "Anthropic": "חידושים של Anthropic",
+    "Microsoft": "חידושים של Microsoft",
+}
+COMPANY_LABELS_EN = {
+    "OpenAI":    "OpenAI Updates",
+    "Google":    "Google Updates",
+    "Anthropic": "Anthropic Updates",
+    "Microsoft": "Microsoft Updates",
+}
+COMPANY_NAME_MAP = {
+    "Open AI": "OpenAI", "OpenAI": "OpenAI",
+    "Google": "Google", "Anthropic": "Anthropic", "Microsoft": "Microsoft",
+}
 
-# ─── DOCX helpers ─────────────────────────────────────────────────────────────
-def hex_to_rgb(hex_color: str):
-    h = hex_color.lstrip("#")
+
+def hex_to_rgb(h: str):
+    h = h.lstrip("#")
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
 
-def add_heading(doc, text: str, level: int = 1):
-    """מוסיף כותרת מודגשת בצבע #C00000, RTL."""
+# ─── DOCX low-level helpers ───────────────────────────────────────────────────
+def _plain_run(para, text: str, bold: bool = False, rtl: bool = True):
     from docx.shared import Pt, RGBColor
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
-
-    para = doc.add_paragraph()
-    para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-
-    # RTL בפסקה
-    pPr = para._p.get_or_add_pPr()
-    bidi = OxmlElement("w:bidi")
-    pPr.append(bidi)
-
-    run = para.add_run(text)
-    run.bold = True
-    run.font.name = FONT_NAME
-    run.font.size = Pt(FONT_SIZE + (4 - level * 2))  # H1=16, H2=14, H3=12
-    run.font.color.rgb = RGBColor(*hex_to_rgb(COLOR_HEADING))
-
-    # RTL ב-run
-    rPr = run._r.get_or_add_rPr()
-    rtl_el = OxmlElement("w:rtl")
-    rPr.append(rtl_el)
-
-    return para
-
-
-def add_body_paragraph(doc, text: str, bold_parts=None):
-    """מוסיף פסקת גוף בצבע #3D3081, RTL."""
-    from docx.shared import Pt, RGBColor
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.oxml.ns import qn
-    from docx.oxml import OxmlElement
-
-    if not text.strip():
-        doc.add_paragraph()
+    if not text:
         return
+    r = para.add_run(text)
+    r.font.name  = FONT_NAME
+    r.font.size  = Pt(FONT_SIZE)
+    r.font.color.rgb = RGBColor(*hex_to_rgb(COLOR_TEXT))
+    r.bold = bold
+    if rtl:
+        r._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
+
+
+def _hyperlink_run(para, text: str, url: str, rtl: bool = True):
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    r_id = para.part.relate_to(
+        url,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True,
+    )
+    hl  = OxmlElement("w:hyperlink")
+    hl.set(qn("r:id"), r_id)
+    r   = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+
+    u = OxmlElement("w:u");     u.set(qn("w:val"), "single");    rPr.append(u)
+    c = OxmlElement("w:color"); c.set(qn("w:val"), COLOR_LINK);  rPr.append(c)
+    fn = OxmlElement("w:rFonts")
+    fn.set(qn("w:ascii"), FONT_NAME); fn.set(qn("w:hAnsi"), FONT_NAME)
+    rPr.append(fn)
+    sz = OxmlElement("w:sz"); sz.set(qn("w:val"), str(FONT_SIZE * 2)); rPr.append(sz)
+    if rtl:
+        rPr.append(OxmlElement("w:rtl"))
+    r.append(rPr)
+
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    r.append(t)
+    hl.append(r)
+    para._p.append(hl)
+
+
+def add_heading(doc, text: str, level: int = 1, rtl: bool = True):
+    from docx.shared import Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
 
     para = doc.add_paragraph()
-    para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    para.alignment = WD_ALIGN_PARAGRAPH.RIGHT if rtl else WD_ALIGN_PARAGRAPH.LEFT
+    if rtl:
+        pPr = para._p.get_or_add_pPr()
+        pPr.append(OxmlElement("w:bidi"))
 
-    pPr = para._p.get_or_add_pPr()
-    bidi = OxmlElement("w:bidi")
-    pPr.append(bidi)
+    r = para.add_run(text)
+    r.bold = True
+    r.font.name  = FONT_NAME
+    r.font.size  = Pt(FONT_SIZE + (4 - level * 2))
+    r.font.color.rgb = RGBColor(*hex_to_rgb(COLOR_HEADING))
+    if rtl:
+        r._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
 
-    run = para.add_run(text)
-    run.font.name = FONT_NAME
-    run.font.size = Pt(FONT_SIZE)
-    run.font.color.rgb = RGBColor(*hex_to_rgb(COLOR_TEXT))
 
-    rPr = run._r.get_or_add_rPr()
-    rtl_el = OxmlElement("w:rtl")
-    rPr.append(rtl_el)
+def add_para_with_link(doc, text: str, anchor: str, url: str,
+                        bullet: bool = False, rtl: bool = True):
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+
+    display = ("• " + text) if bullet else text
+    para = doc.add_paragraph()
+    para.alignment = WD_ALIGN_PARAGRAPH.RIGHT if rtl else WD_ALIGN_PARAGRAPH.LEFT
+    if rtl:
+        pPr = para._p.get_or_add_pPr()
+        pPr.append(OxmlElement("w:bidi"))
+
+    if anchor and url and anchor in display:
+        idx    = display.find(anchor)
+        before = display[:idx]
+        after  = display[idx + len(anchor):]
+        if before:
+            _plain_run(para, before, rtl=rtl)
+        _hyperlink_run(para, anchor, url, rtl=rtl)
+        if after:
+            _plain_run(para, after, rtl=rtl)
+    else:
+        _plain_run(para, display, rtl=rtl)
 
     return para
 
 
-def add_separator(doc):
-    """מוסיף קו הפרדה."""
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-
-    para = doc.add_paragraph()
-    pPr = para._p.get_or_add_pPr()
-    pBdr = OxmlElement("w:pBdr")
-    bottom = OxmlElement("w:bottom")
-    bottom.set(qn("w:val"), "single")
-    bottom.set(qn("w:sz"), "6")
-    bottom.set(qn("w:space"), "1")
-    bottom.set(qn("w:color"), "C00000")
-    pBdr.append(bottom)
-    pPr.append(pBdr)
+# ─── Anchor detection ─────────────────────────────────────────────────────────
+def find_anchor_telegram(summary: str) -> str:
+    m = re.match(r'^([\w\s\-\.\/\(\)]{2,40}?)\s+-\s', summary)
+    if m:
+        c = m.group(1).strip()
+        if len(c) > 1:
+            return c
+    m = re.match(r'^([A-Z][a-zA-Z0-9\s\.\-]{1,30})', summary)
+    if m:
+        return m.group(1).strip()
+    words = summary.split()
+    return " ".join(words[:3]) if len(words) >= 3 else summary
 
 
-# ─── Markdown Parser ──────────────────────────────────────────────────────────
-def parse_md_to_docx(doc, md_text: str, source_label: str):
-    """פורס Markdown בסיסי ומוסיף לדוקומנט."""
+def find_anchor_rss(body: str) -> str:
+    first = re.split(r"[.!?\n]", body)[0].strip()
+    m = re.search(r"[A-Z][a-zA-Z0-9\s\.\-]{2,25}", first)
+    if m:
+        return m.group(0).strip()
+    words = first.split()
+    return " ".join(words[:3]) if len(words) >= 3 else first[:30]
 
-    add_heading(doc, source_label, level=1)
-    add_separator(doc)
 
-    lines = md_text.splitlines()
+# ─── Parsing ──────────────────────────────────────────────────────────────────
+def parse_rss(text: str) -> list[dict]:
+    articles:  list[dict] = []
+    seen_urls: set[str]   = set()
 
-    for line in lines:
-        stripped = line.strip()
-
-        # דלג על שורות מטא (HTML comments, שורות ריקות כפולות)
-        if stripped.startswith("<!--") or stripped.startswith("-->"):
+    pattern = re.compile(
+        r"##\s*\[([^\]]*)\]\s*(.+?)\n"
+        r"(https?://\S+)\n"
+        r"(.*?)(?=\n---|\n##\s*\[|\Z)",
+        re.DOTALL,
+    )
+    for m in pattern.finditer(text):
+        status = m.group(1).strip().lower()
+        if status == "~":
             continue
+        title = re.sub(r"^\[?\d+\]?\s*", "", m.group(2).strip()).strip()
+        title = re.sub(r"^[-•]\s*", "", title).strip()
+        url   = m.group(3).strip()
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        body = m.group(4).strip()
+        body = re.sub(r"\*\*(.*?)\*\*", r"\1", body)
+        body = re.sub(r"\*(.*?)\*",     r"\1", body)
+        body = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", body)
+        body = re.sub(r"\n?---+\n?", " ", body).strip()
+        if title and url and body:
+            articles.append({"title": title, "url": url, "body": body})
+    return articles
 
-        # כותרות
-        if stripped.startswith("### "):
-            add_heading(doc, stripped[4:], level=3)
-        elif stripped.startswith("## "):
-            # נקה [ ] / [x] / [~] מכותרות inbox
-            text = re.sub(r"^\[.\]\s*", "", stripped[3:]).strip()
-            add_heading(doc, text, level=2)
-        elif stripped.startswith("# "):
-            add_heading(doc, stripped[2:], level=1)
-        elif stripped.startswith("---"):
-            add_separator(doc)
-        elif stripped == "":
-            doc.add_paragraph()
-        else:
-            # נקה Markdown בסיסי
-            text = re.sub(r"\*\*(.*?)\*\*", r"\1", stripped)   # bold
-            text = re.sub(r"\*(.*?)\*", r"\1", text)            # italic
-            text = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)",  # links
-                          lambda m: f"{m.group(1)} ({m.group(2)})", text)
-            text = re.sub(r"^[-•]\s*", "• ", text)             # bullets
 
-            # נקה שורות ריקות של Telegram (🔗 מקור בלי קישור)
-            if text.strip() in ("🔗 מקור", ""):
-                continue
+def parse_telegram(text: str) -> dict[str, list[dict]]:
+    result: dict[str, list[dict]] = {c: [] for c in COMPANY_ORDER}
+    seen:   dict[str, set[str]]   = {c: set() for c in COMPANY_ORDER}
+    cur: str | None = None
 
-            add_body_paragraph(doc, text)
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("<!--") or s == "---":
+            continue
+        if re.match(r"^#\s+חדשות", s):
+            cur = None
+            continue
+        m = re.match(r"^##\s*חידושים של\s*(.+)$", s)
+        if m:
+            cur = COMPANY_NAME_MAP.get(m.group(1).strip())
+            continue
+        if s.startswith("- ") and cur and cur in result:
+            item   = s[2:].strip()
+            source = ""
+            src_m  = re.search(r"\[🔗[^\]]*\]\(([^\)]+)\)", item)
+            if src_m:
+                source = src_m.group(1)
+                item   = re.sub(r"\s*\[🔗[^\]]*\]\([^\)]+\)", "", item).strip()
+            item = item.replace(" — ", " - ").replace("—", "-")
+            key  = re.sub(r"\s+", " ", item[:60]).strip()
+            if key and key not in seen[cur]:
+                seen[cur].add(key)
+                result[cur].append({"summary": item, "source": source})
+        elif s.startswith("[🔗") and cur and cur in result and result[cur]:
+            src_m = re.search(r"\[🔗[^\]]*\]\(([^\)]+)\)", s)
+            if src_m and not result[cur][-1]["source"]:
+                result[cur][-1]["source"] = src_m.group(1)
+    return result
+
+
+# ─── Translation ──────────────────────────────────────────────────────────────
+def translate_to_english(articles: list[dict], tg: dict[str, list[dict]]) -> tuple:
+    """
+    שולח את כל התוכן ל-Claude לתרגום לאנגלית בקריאה אחת.
+    מחזיר (translated_articles, translated_tg) — אותו מבנה בדיוק.
+    """
+    lines = []
+
+    # RSS
+    for i, art in enumerate(articles):
+        lines.append(f"===RSS_TITLE_{i}===")
+        lines.append(art["title"])
+        lines.append(f"===RSS_BODY_{i}===")
+        lines.append(art["body"])
+
+    # Telegram
+    for company in COMPANY_ORDER:
+        items = tg.get(company, [])
+        for j, item in enumerate(items):
+            lines.append(f"===TG_{company}_{j}===")
+            lines.append(item["summary"])
+
+    if not lines:
+        return articles, tg
+
+    content = "\n".join(lines)
+    prompt = f"""Translate the following Hebrew newsletter content to English.
+Rules:
+- Keep product names, company names, technical terms, and URLs exactly as-is
+- Translate titles to be SHORT (max 6 words), punchy, and engaging — not literal
+- Translate body text to natural, conversational English — not academic
+- Maintain the exact section markers (===...===) in your output
+- Output ONLY the translated content with the markers, nothing else
+
+{content}"""
+
+    result = subprocess.run(
+        ["claude", "--print", "--disable-slash-commands",
+         "--system-prompt",
+         "You are a professional translator. Follow instructions exactly. Output ONLY the translated content with the section markers."],
+        input=prompt,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=300,
+        cwd=str(Path.home()),
+    )
+
+    raw = result.stdout.strip()
+
+    # Parse translated articles
+    t_articles = [dict(a) for a in articles]  # deep copy
+    for i, art in enumerate(t_articles):
+        title_m = re.search(
+            rf"===RSS_TITLE_{i}===\s*(.*?)\s*(?====|$)", raw, re.DOTALL)
+        body_m  = re.search(
+            rf"===RSS_BODY_{i}===\s*(.*?)\s*(?====|$)", raw, re.DOTALL)
+        if title_m:
+            art["title"] = title_m.group(1).strip()
+        if body_m:
+            art["body"]  = body_m.group(1).strip()
+
+    # Parse translated telegram items
+    t_tg: dict[str, list[dict]] = {c: [] for c in COMPANY_ORDER}
+    for company in COMPANY_ORDER:
+        items = tg.get(company, [])
+        for j, item in enumerate(items):
+            t_item = dict(item)  # keep source URL
+            m = re.search(
+                rf"===TG_{company}_{j}===\s*(.*?)\s*(?====|$)", raw, re.DOTALL)
+            if m:
+                t_item["summary"] = m.group(1).strip()
+            t_tg[company].append(t_item)
+
+    return t_articles, t_tg
+
+
+# ─── Document builder ─────────────────────────────────────────────────────────
+def build_doc(articles: list[dict], tg: dict[str, list[dict]],
+              title: str, company_labels: dict, rtl: bool) -> "Document":
+    from docx import Document
+    from docx.shared import Cm
+
+    doc     = Document()
+    section = doc.sections[0]
+    section.page_width    = Cm(21);   section.page_height   = Cm(29.7)
+    section.left_margin   = Cm(2.5);  section.right_margin  = Cm(2.5)
+    section.top_margin    = Cm(2.5);  section.bottom_margin = Cm(2.5)
+
+    add_heading(doc, title, level=1, rtl=rtl)
+    doc.add_paragraph()
+
+    # RSS articles
+    for art in articles:
+        add_heading(doc, art["title"], level=2, rtl=rtl)
+        anchor = find_anchor_rss(art["body"])
+        add_para_with_link(doc, art["body"], anchor, art["url"], rtl=rtl)
+        doc.add_paragraph()
+
+    # Telegram by company
+    for company in COMPANY_ORDER:
+        items = tg.get(company, [])
+        if not items:
+            continue
+        add_heading(doc, company_labels[company], level=2, rtl=rtl)
+        for item in items:
+            anchor = find_anchor_telegram(item["summary"])
+            add_para_with_link(
+                doc, item["summary"], anchor, item["source"],
+                bullet=True, rtl=rtl,
+            )
+        doc.add_paragraph()
+
+    return doc
 
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 def main():
-    parser = argparse.ArgumentParser(description="Export Newsletter to Word")
-    parser.add_argument("--month", type=str, help="חודש (MM, ברירת מחדל: נוכחי)")
-    parser.add_argument("--year",  type=str, help="שנה (YYYY, ברירת מחדל: נוכחית)")
+    parser = argparse.ArgumentParser(description="Export Newsletter to Word (v3)")
+    parser.add_argument("--month", type=str)
+    parser.add_argument("--year",  type=str)
     args = parser.parse_args()
 
     now   = datetime.now()
@@ -182,75 +380,64 @@ def main():
 
     draft_path    = OUTPUT_DIR / f"draft_{tag}.md"
     telegram_path = OUTPUT_DIR / f"Telegram_AI_News_{tag}.md"
-    docx_path     = DOCX_DIR   / f"Newsletter_{tag}.docx"
-
+    docx_he_path  = DOCX_DIR   / f"Newsletter_{tag}.docx"
+    docx_en_path  = DOCX_DIR   / f"Newsletter_{tag}_EN.docx"
     DOCX_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── בדיקת קבצי מקור ──
-    missing = []
-    if not draft_path.exists():
-        missing.append(str(draft_path))
-    if not telegram_path.exists():
-        missing.append(str(telegram_path))
-
+    missing = [str(p) for p in [draft_path, telegram_path] if not p.exists()]
     if missing:
         print("⚠  קבצים חסרים:", file=sys.stderr)
-        for m in missing:
-            print(f"   • {m}", file=sys.stderr)
+        for p in missing:
+            print(f"   • {p}", file=sys.stderr)
         if len(missing) == 2:
-            print("ERROR: אין קבצים לייצוא.", file=sys.stderr)
             sys.exit(1)
 
-    # ── בנה DOCX ──
     try:
         from docx import Document
-        from docx.shared import Pt, Cm
-        from docx.enum.text import WD_ALIGN_PARAGRAPH
     except ImportError:
-        print("ERROR: python-docx לא מותקן. הרץ: pip install python-docx", file=sys.stderr)
+        print("ERROR: pip install python-docx", file=sys.stderr)
         sys.exit(1)
 
-    doc = Document()
+    # ── פרסור ──
+    articles = []
+    tg: dict[str, list[dict]] = {c: [] for c in COMPANY_ORDER}
 
-    # הגדרות עמוד — RTL
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-
-    section = doc.sections[0]
-    section.page_width  = Cm(21)
-    section.page_height = Cm(29.7)
-    section.left_margin   = Cm(2.5)
-    section.right_margin  = Cm(2.5)
-    section.top_margin    = Cm(2.5)
-    section.bottom_margin = Cm(2.5)
-
-    # RTL ברמת הדוקומנט
-    settings = doc.settings.element
-    docDefaults = settings.find(qn("w:docDefaults"))
-    if docDefaults is None:
-        docDefaults = OxmlElement("w:docDefaults")
-        settings.append(docDefaults)
-
-    # ── כותרת ראשית ──
-    add_heading(doc, f"ניוזלטר AI — {month}/{year}", level=1)
-    doc.add_paragraph()
-
-    # ── חלק 1: RSS ──
     if draft_path.exists():
         print(f"📄 קורא: {draft_path.name}")
-        draft_text = draft_path.read_text(encoding="utf-8")
-        parse_md_to_docx(doc, draft_text, "חדשות AI — RSS")
-        doc.add_paragraph()
+        articles = parse_rss(draft_path.read_text(encoding="utf-8"))
+        print(f"   {len(articles)} כתבות RSS")
 
-    # ── חלק 2: טלגרם ──
     if telegram_path.exists():
         print(f"📄 קורא: {telegram_path.name}")
-        telegram_text = telegram_path.read_text(encoding="utf-8")
-        parse_md_to_docx(doc, telegram_text, "חדשות AI — טלגרם (DT_Spotlight)")
+        tg = parse_telegram(telegram_path.read_text(encoding="utf-8"))
+        total_tg = sum(len(v) for v in tg.values())
+        print(f"   {total_tg} פריטי טלגרם")
 
-    # ── שמור ──
-    doc.save(str(docx_path))
-    print(f"\n✓  קובץ וורד נשמר: {docx_path}")
+    # ── עברית ──
+    print("\n✍  בונה גרסה עברית...")
+    doc_he = build_doc(
+        articles, tg,
+        title=f"ניוזלטר AI — {month}/{year}",
+        company_labels=COMPANY_LABELS_HE,
+        rtl=True,
+    )
+    doc_he.save(str(docx_he_path))
+    print(f"✓  עברית נשמרה: {docx_he_path}")
+
+    # ── תרגום ──
+    print("\n🌐 מתרגם לאנגלית...")
+    t_articles, t_tg = translate_to_english(articles, tg)
+
+    # ── אנגלית ──
+    print("✍  בונה גרסה אנגלית...")
+    doc_en = build_doc(
+        t_articles, t_tg,
+        title=f"AI Newsletter — {month}/{year}",
+        company_labels=COMPANY_LABELS_EN,
+        rtl=False,
+    )
+    doc_en.save(str(docx_en_path))
+    print(f"✓  אנגלית נשמרה: {docx_en_path}")
 
 
 if __name__ == "__main__":

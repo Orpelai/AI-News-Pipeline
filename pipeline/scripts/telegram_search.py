@@ -251,12 +251,28 @@ PERIODIC_SUMMARY_PATTERNS = [
     r"month in (ai|review|tech)",
     r"this week in", r"this month in",
     r"week\s*#?\d+", r"month\s*#?\d+",
+    r"ניוזלטר", r"newsletter",
 ]
 
 def is_periodic_summary(text: str) -> bool:
-    """מחזיר True אם הפוסט הוא סיכום שבועי או חודשי."""
+    """מחזיר True אם הפוסט הוא סיכום שבועי/חודשי או ניוזלטר."""
     text_lower = text.lower()
     return any(re.search(p, text_lower) for p in PERIODIC_SUMMARY_PATTERNS)
+
+
+# ─── Stock Market Filter ───────────────────────────────────────────────────────
+STOCK_PATTERNS = [
+    r"מניה", r"מניות", r"בורסה", r"שוק ההון",
+    r"\bstock\b", r"\bshares?\b", r"\bnasdaq\b", r"\bnyse\b",
+    r"market cap", r"שווי שוק",
+    r"זינקה?\s*\d+%", r"עלתה?\s*\d+%", r"ירדה?\s*\d+%",
+    r"\$[A-Z]{2,5}\b",   # ticker symbols like $MSFT $GOOGL
+]
+
+def is_stock_news(text: str) -> bool:
+    """מחזיר True אם הפוסט הוא ידיעה על מניות/בורסה."""
+    text_lower = text.lower()
+    return any(re.search(p, text_lower) for p in STOCK_PATTERNS)
 
 
 # ─── Company Classification ────────────────────────────────────────────────────
@@ -357,16 +373,21 @@ def summarize_posts_with_claude(posts_by_company: dict, model: str) -> dict:
 
         prompt = f"""אתה עורך ניוזלטר AI ישראלי. קיבלת {len(posts)} פוסטים מטלגרם על {company}.
 {sample_section}
+## כלל חשוב לפני הכל:
+הפוסט חייב לעסוק ישירות ב-{company} — כלומר {company} היא הגוף שמשחרר, מפתחת, מעדכנת או מכריזה על משהו.
+אם {company} מוזכרת רק להשוואה ("ביצועים ברמת X", "בדומה ל-X") — הפוסט לא רלוונטי. החזר summary ריק.
+
 ## המשימה:
-לכל פוסט:
-1. כתוב סיכום קצר בעברית — משפט אחד עד שניים, כמו בדוגמאות למעלה
+לכל פוסט רלוונטי:
+1. כתוב סיכום קצר בעברית - משפט אחד עד שניים, כמו בדוגמאות למעלה
 2. ציין את שם הפיצ'ר/הכלי בשם המקורי (אנגלית) + הסבר קצר מה הוא עושה
 3. אם יש "קישור מקור" — השתמש בו בדיוק. אם אין — השאר את שדה source ריק
+4. השתמש במקף קצר "-" בלבד. אל תשתמש ב-em dash "—"
 
-## פורמט פלט — חזור בדיוק:
+## פורמט פלט — חזור בדיוק (גם לפוסטים לא רלוונטיים):
 
 ###START_POST###
-summary: [הסיכום בעברית — משפט אחד עד שניים]
+summary: [הסיכום בעברית - משפט אחד עד שניים, או ריק אם לא רלוונטי]
 source: [URL מלא אם קיים, אחרת ריק]
 ###END_POST###
 
@@ -496,13 +517,17 @@ def main():
             save_last_run()
         return
 
-    # ── סינון: סיכומי שבוע/חודש בלבד ──
+    # ── סינון: סיכומי שבוע/חודש ומניות ──
     posts_by_company = {c: [] for c in COMPANIES}
     skipped = 0
     skipped_weekly = 0
+    skipped_stocks = 0
     for p in posts:
         if is_periodic_summary(p["text"]):
             skipped_weekly += 1
+            continue
+        if is_stock_news(p["text"]):
+            skipped_stocks += 1
             continue
         companies = classify_company(p["text"])
         if not companies:
@@ -513,6 +538,8 @@ def main():
 
     if skipped_weekly:
         print(f"   דולגו (סיכום תקופתי): {skipped_weekly}")
+    if skipped_stocks:
+        print(f"   דולגו (מניות/בורסה): {skipped_stocks}")
 
     relevant = sum(len(v) for v in posts_by_company.values())
     print(f"   רלוונטיים לחברות: {relevant} | אחר: {skipped}")
