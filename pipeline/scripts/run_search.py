@@ -41,8 +41,9 @@ LAST_RUN_FILE = CONFIG_DIR / "last_run.json"
 SETTINGS_FILE  = CONFIG_DIR / "settings.json"
 RSS_FEEDS_FILE = CONFIG_DIR / "rss_feeds.txt"
 SEARCH_PROMPT  = BASE_DIR / "Tools/02-prompts/search_ai_news.txt"
-SAMPLE_FILE    = BASE_DIR / "Input/02-my-samples/01-content/sample-01.md"
-VOICE_DNA_FILE = BASE_DIR / "Input/Core/voice-dna.md"
+SAMPLE_FILE     = BASE_DIR / "Input/02-my-samples/01-content/sample-01.md"
+SAMPLE_03_FILE  = BASE_DIR / "Input/02-my-samples/01-content/sample-03.md"
+VOICE_DNA_FILE  = BASE_DIR / "Input/Core/voice-dna.md"
 
 
 # ─── Config ───────────────────────────────────────────────────────────────────
@@ -140,7 +141,8 @@ def fetch_new_articles(feed_urls: list, cutoff: datetime, draft_path: Path) -> l
 
 # ─── Claude Call ──────────────────────────────────────────────────────────────
 def build_claude_prompt(articles: list, count: int,
-                         search_criteria: str, voice_dna: str, sample: str) -> str:
+                         search_criteria: str, voice_dna: str, sample: str,
+                         sample_03: str = "") -> str:
     articles_text = "\n".join(
         f"**[{i+1}]** {a['title']}\n"
         f"מקור: {a['source']}  |  תאריך: {a['published']}\n"
@@ -177,6 +179,12 @@ def build_claude_prompt(articles: list, count: int,
 [5-6 משפטים בעברית. התחל עם עובדה מפתיעה או רגע ספציפי. הסבר מה קרה, למה זה מדהים, ומה המשמעות. סגנון שיחתי ולא תאגידי.]
 
 ---
+
+## בדיקת איכות עברית — לפני הפלט הסופי:
+{sample_03}
+
+לאחר שכתבת את כל הכתבות, עבור על כל אחת ובדוק: האם היא דומה לדוגמאות ה"ניסוח הרע"?
+אם כן — שכתב אותה כך שתדמה לדוגמאות ה"ניסוח הטוב". אל תסביר, פשוט תן את הגרסה המשופרת.
 
 ## הכתבות שנמצאו:
 {articles_text}""".strip()
@@ -250,6 +258,7 @@ def main():
     search_criteria = SEARCH_PROMPT.read_text(encoding="utf-8")
     voice_dna       = VOICE_DNA_FILE.read_text(encoding="utf-8")
     sample          = SAMPLE_FILE.read_text(encoding="utf-8")
+    sample_03       = SAMPLE_03_FILE.read_text(encoding="utf-8") if SAMPLE_03_FILE.exists() else ""
 
     # קבע נתיב טיוטה
     draft_path = get_draft_path()
@@ -273,7 +282,7 @@ def main():
         print(f"   (ממוין ל-{MAX_CANDIDATES} מועמדים אקראיים לפני שליחה ל-Claude)")
 
     # שלח ל-Claude
-    prompt = build_claude_prompt(articles, count, search_criteria, voice_dna, sample)
+    prompt = build_claude_prompt(articles, count, search_criteria, voice_dna, sample, sample_03)
     result = call_claude_cli(prompt)
 
     # כתוב לטיוטה
