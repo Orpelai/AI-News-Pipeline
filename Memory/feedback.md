@@ -127,6 +127,3 @@ Track questions your audience asks. These are content ideas.
 
 ---
 
-> **© Tom Even**
-> Workshops & future dates: [www.getagents.today](https://www.getagents.today)
-> Newsletter: [www.agentsandme.com](https://www.agentsandme.com)

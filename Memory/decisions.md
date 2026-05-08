@@ -163,10 +163,7 @@ When logging a significant decision:
 
 ---
 
-*Decisions age. Context helps them age well. Strong decisions graduate to C-core. That's The Loop.*
+*Decisions age. Context helps them age well. Strong decisions graduate to Core. That's The Loop.*
 
 ---
 
-> **© Tom Even**
-> Workshops & future dates: [www.getagents.today](https://www.getagents.today)
-> Newsletter: [www.agentsandme.com](https://www.agentsandme.com)

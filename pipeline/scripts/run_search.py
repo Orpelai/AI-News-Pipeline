@@ -17,10 +17,14 @@ AI News Pipeline — run_search.py
 
 import argparse
 import json
+import random
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+# כמה כתבות מקסימום לשלוח ל-Claude בבת אחת (מניעת timeout)
+MAX_CANDIDATES = 60
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -191,7 +195,7 @@ def call_claude_cli(prompt: str) -> str:
         capture_output=True,
         text=True,
         encoding="utf-8",
-        timeout=600,
+        timeout=900,
         cwd=str(Path.home()),
     )
     if result.returncode != 0:
@@ -262,6 +266,11 @@ def main():
         return
 
     print(f"✓  נמצאו {len(articles)} כתבות חדשות → שולח ל-Claude לסינון ותרגום...")
+
+    # הגבל מספר המועמדים כדי למנוע timeout
+    if len(articles) > MAX_CANDIDATES:
+        articles = random.sample(articles, MAX_CANDIDATES)
+        print(f"   (ממוין ל-{MAX_CANDIDATES} מועמדים אקראיים לפני שליחה ל-Claude)")
 
     # שלח ל-Claude
     prompt = build_claude_prompt(articles, count, search_criteria, voice_dna, sample)

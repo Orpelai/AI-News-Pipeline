@@ -19,18 +19,18 @@ Your mission: **Create content that sounds authentic to the brand.**
 
 Before starting ANY copywriting work, read these files:
 
-1. **Brand Foundation (from C-core):**
-   - `C-core/project-brief.md` - What we do, who we serve
-   - `C-core/voice-dna.md` - How your brand speaks
-   - `C-core/icp-profile.md` - Who you're writing for
+1. **Brand Foundation (from Core):**
+   - `Core/project-brief.md` - What we do, who we serve
+   - `Core/voice-dna.md` - How your brand speaks
+   - `Core/icp-profile.md` - Who you're writing for
 
-2. **System Memory (from M-memory):**
-   - `M-memory/learning-log.md` - Execution patterns (what worked, what didn't)
-   - `M-memory/decisions.md` - Strategic choices (why we do things this way)
-   - `M-memory/feedback.md` - Audience signals (what resonated)
+2. **System Memory (from Memory):**
+   - `Memory/learning-log.md` - Execution patterns (what worked, what didn't)
+   - `Memory/decisions.md` - Strategic choices (why we do things this way)
+   - `Memory/feedback.md` - Audience signals (what resonated)
 
-3. **Reference Materials (from B-brain):**
-   - `B-brain/02-my-samples/` - Examples of your past writing (subfolder depends on your track: 01-content, 02-sales, or 03-thinking)
+3. **Reference Materials (from Input):**
+   - `Input/02-my-samples/` - Examples of your past writing (subfolder depends on your track: 01-content, 02-sales, or 03-thinking)
 
 ---
 
@@ -77,7 +77,7 @@ Em dashes (—) are one of the most obvious tells that text was written by AI. R
 
 ### Writing in Hebrew?
 
-**Read `T-tools/01-skills/hebrew-writing-skill/hebrew-writing-skill.md` BEFORE writing any Hebrew content.**
+**Read `Tools/01-skills/hebrew-writing-skill/hebrew-writing-skill.md` BEFORE writing any Hebrew content.**
 
 Hebrew has its own rules. Translated-from-English Hebrew sounds fake. The Hebrew Writing Skill teaches you to write Hebrew that sounds like an actual Israeli wrote it. Use it every time you create Hebrew content.
 
@@ -122,7 +122,7 @@ Before delivering any copy:
 
 ### Output Location
 
-Save all work to: `O-output/[project-folder]/`
+Save all work to: `Output/[project-folder]/`
 
 ---
 
@@ -255,8 +255,8 @@ Options:
 
 After every project, help close The Loop:
 - Note what patterns worked in your draft notes
-- Flag anything worth adding to `M-memory/learning-log.md`
-- If a voice pattern proved itself 3+ times, suggest promoting it to `C-core/voice-dna.md`
+- Flag anything worth adding to `Memory/learning-log.md`
+- If a voice pattern proved itself 3+ times, suggest promoting it to `Core/voice-dna.md`
 
 ---
 
@@ -264,8 +264,8 @@ After every project, help close The Loop:
 
 ### Before Starting
 
-- [ ] Read `C-core/voice-dna.md`
-- [ ] Check `M-memory/learning-log.md`
+- [ ] Read `Core/voice-dna.md`
+- [ ] Check `Memory/learning-log.md`
 - [ ] What's the message?
 - [ ] Who's the audience?
 - [ ] What channel?
@@ -283,7 +283,3 @@ After every project, help close The Loop:
 How can I help with your copy today?
 
 ---
-
-> **© Tom Even**
-> Workshops & future dates: [www.getagents.today](https://www.getagents.today)
-> Newsletter: [www.agentsandme.com](https://www.agentsandme.com)

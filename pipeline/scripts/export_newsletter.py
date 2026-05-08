@@ -128,7 +128,7 @@ def add_heading(doc, text: str, level: int = 1, rtl: bool = True):
     r = para.add_run(text)
     r.bold = True
     r.font.name  = FONT_NAME
-    r.font.size  = Pt(FONT_SIZE + (4 - level * 2))
+    r.font.size  = Pt(FONT_SIZE)
     r.font.color.rgb = RGBColor(*hex_to_rgb(COLOR_HEADING))
     if rtl:
         r._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
@@ -182,6 +182,40 @@ def find_anchor_rss(body: str) -> str:
         return m.group(0).strip()
     words = first.split()
     return " ".join(words[:3]) if len(words) >= 3 else first[:30]
+
+
+# ─── Headline ─────────────────────────────────────────────────────────────────
+def read_headline(month: str, year: str) -> tuple[str, str] | None:
+    """
+    קורא כותרת ראשית מ-Tools/output/headline_mm-yyyy.md.
+    מחזיר (hebrew_title, english_title) או None אם הקובץ לא קיים / לא תקין.
+
+    פורמט הקובץ:
+        ---
+        month: 04-2026
+        ---
+
+        # Hebrew
+        <כותרת עברית>
+
+        # English
+        <English headline>
+    """
+    path = OUTPUT_DIR / f"headline_{month}-{year}.md"
+    if not path.exists():
+        return None
+
+    text = path.read_text(encoding="utf-8")
+    he_match = re.search(r"#\s*Hebrew\s*\n+(.+?)(?=\n#|\Z)", text, re.DOTALL)
+    en_match = re.search(r"#\s*English\s*\n+(.+?)(?=\n#|\Z)", text, re.DOTALL)
+    if not (he_match and en_match):
+        return None
+
+    he = he_match.group(1).strip().splitlines()[0].strip()
+    en = en_match.group(1).strip().splitlines()[0].strip()
+    if not (he and en):
+        return None
+    return he, en
 
 
 # ─── Parsing ──────────────────────────────────────────────────────────────────
@@ -413,11 +447,23 @@ def main():
         total_tg = sum(len(v) for v in tg.values())
         print(f"   {total_tg} פריטי טלגרם")
 
+    # ── כותרת ראשית ──
+    headline = read_headline(month, year)
+    if headline:
+        he_title, en_title = headline
+        print(f"\n📰 כותרת מותאמת:")
+        print(f"   עברית:  {he_title}")
+        print(f"   אנגלית: {en_title}")
+    else:
+        he_title = f"ניוזלטר AI, {month}/{year}"
+        en_title = f"AI Newsletter, {month}/{year}"
+        print(f"\n📰 לא נמצא קובץ headline, שימוש בברירת מחדל")
+
     # ── עברית ──
     print("\n✍  בונה גרסה עברית...")
     doc_he = build_doc(
         articles, tg,
-        title=f"ניוזלטר AI — {month}/{year}",
+        title=he_title,
         company_labels=COMPANY_LABELS_HE,
         rtl=True,
     )
@@ -432,7 +478,7 @@ def main():
     print("✍  בונה גרסה אנגלית...")
     doc_en = build_doc(
         t_articles, t_tg,
-        title=f"AI Newsletter — {month}/{year}",
+        title=en_title,
         company_labels=COMPANY_LABELS_EN,
         rtl=False,
     )

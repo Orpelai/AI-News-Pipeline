@@ -8,9 +8,16 @@ __pycache__/
 # Pipeline state — runtime files (לא לשמור ב-git)
 pipeline/config/last_run.json
 
-# Output files (drafts & Word docs)
+# Output files (drafts & Word docs) — old paths
 the-system-v8/T-tools/output/
 the-system-v8/O-output/*.docx
+
+# Output files — new structure (runtime, לא לשמור ב-git)
+Tools/output/draft_*.md
+Tools/output/Telegram_AI_News_*.md
+Tools/output/headline_*.md
+Output/*.docx
+WP-Publish/
 
 # Inbox (ישן)
 pipeline/inbox/
@@ -18,6 +25,11 @@ pipeline/inbox/
 # Claude Code internal
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
+.claude/worktrees/
+
+# Remember logs (runtime)
+.remember/logs/
+.remember/tmp/
 
 # Runtime data
 the-system-v8/T-tools/seen_urls.json

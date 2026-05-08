@@ -271,11 +271,4 @@ This one test catches most problems.
 
 ---
 
-*A skill by Tom Even & agents&me.*
-*For better Hebrew output from your AI agent team.*
 
----
-
-> **© Tom Even**
-> Workshops & future dates: [www.getagents.today](https://www.getagents.today)
-> Newsletter: [www.agentsandme.com](https://www.agentsandme.com)

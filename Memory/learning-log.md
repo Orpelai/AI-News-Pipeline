@@ -174,10 +174,8 @@ Direct address: "אתם", "שלכם", "תפסיקו", "תתחילו"
 
 ---
 
-*This is a living document. Every review makes us better. Strong patterns get promoted to C-core. That's The Loop.*
+*This is a living document. Every review makes us better. Strong patterns get promoted to Core. That's The Loop.*
 
 ---
 
-> **© Tom Even**
-> Workshops & future dates: [www.getagents.today](https://www.getagents.today)
-> Newsletter: [www.agentsandme.com](https://www.agentsandme.com)
+
