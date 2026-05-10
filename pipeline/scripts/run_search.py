@@ -32,7 +32,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── Paths ────────────────────────────────────────────────────────────────────
-BASE_DIR      = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
+BASE_DIR      = Path(__file__).resolve().parent.parent.parent
 PIPELINE_DIR  = BASE_DIR / "pipeline"
 CONFIG_DIR    = PIPELINE_DIR / "config"
 OUTPUT_DIR    = BASE_DIR / "Tools" / "output"
