@@ -29,7 +29,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ─── Load .env ─────────────────────────────────────────────────────────────────
-_ENV_FILE = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News/Tools/.env")
+_ENV_FILE = Path(__file__).resolve().parent.parent.parent / "Tools" / ".env"
 if _ENV_FILE.exists():
     for _line in _ENV_FILE.read_text(encoding="utf-8").splitlines():
         _line = _line.strip()
@@ -38,7 +38,7 @@ if _ENV_FILE.exists():
             os.environ.setdefault(_k.strip(), _v.strip())
 
 # ─── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR      = Path("C:/Users/Or/Dropbox/Claude-Code/Claude-Projects/AI_News")
+BASE_DIR      = Path(__file__).resolve().parent.parent.parent
 PIPELINE_DIR  = BASE_DIR / "pipeline"
 CONFIG_DIR    = PIPELINE_DIR / "config"
 OUTPUT_DIR    = BASE_DIR / "Tools" / "output"
